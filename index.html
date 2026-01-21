@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding RSVP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary-color: #8da399; /* Sage Green */
+            --secondary-color: #f4f1ea; /* Cream/Beige */
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: normal;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            /* Placeholder image - feel free to swap this URL with your own photo! */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-rsvp {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background-color: white;
+            color: var(--text-color);
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-rsvp:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .section {
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .details-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+
+        /* --- FORM STYLES --- */
+        .rsvp-container {
+            background-color: white;
+            padding: 40px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button.submit-btn:hover {
+            background-color: #768a80;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>We're Getting Married</h1>
+        <p>Save the Date</p>
+        <a href="#rsvp" class="btn-rsvp">RSVP Now</a>
+    </header>
+
+    <section class="section" id="details">
+        <h2>The Details</h2>
+        <p>We can't wait to celebrate with you.</p>
+        
+        <div class="details-grid">
+            <div>
+                <h3>When</h3>
+                <p><strong>Saturday, October 24, 2026</strong><br>
+                Ceremony: 4:30 PM</p>
+            </div>
+            <div>
+                <h3>Where</h3>
+                <p><strong>The Venue Name</strong><br>
+                123 Wedding Street<br>
+                City, State</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="rsvp">
+        <h2>RSVP</h2>
+        <p>Please respond by September 1st.</p>
+        
+        <div class="rsvp-container">
+            
+            <form action="https://formspree.io/f/mwvvrajk" method="POST">
+                
+                <div class="form-group">
+                    <label for="name">Full Name(s)</label>
+                    <input type="text" id="name" name="name" placeholder="John & Jane Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="attendance">Will you be attending?</label>
+                    <select id="attendance" name="attendance" required>
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="Accepts">Joyfully Accepts</option>
+                        <option value="Declines">Regretfully Declines</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Total Guests Attending</label>
+                    <input type="number" id="guests" name="guests" min="1" max="5" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Dietary Restrictions / Song Requests</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send RSVP</button>
+            </form>
+
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; opacity: 0.6;">
+        <p>&copy; 2026 Wedding Celebration</p>
+    </footer>
+
+</body>
+</html>
